@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: kernelsmith
+    runtime: static
+    buildCommand: npm ci && npm run site
+    staticPublishPath: site

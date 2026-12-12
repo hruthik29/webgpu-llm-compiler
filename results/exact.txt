@@ -1,0 +1,2 @@
+stories15M: 672,000 scores after 21 tokens; they range over 41; largest difference 0.00003; same favourite 100%
+smollm2: 1,081,344 scores after 22 tokens; they range over 71; largest difference 0.00005; same favourite 100%

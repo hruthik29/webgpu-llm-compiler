@@ -1,0 +1,28 @@
+{
+  "name": "kernelsmith",
+  "version": "0.1.0",
+  "description": "Compiles a language model to GPU code and searches for the fastest version",
+  "type": "module",
+  "author": "Hruthik Narayan Sarva",
+  "repository": "github:hruthik29/kernelsmith",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "site": "npm run build && node site/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "webgpu": "^0.6.2"
+  },
+  "exports": "./dist/engine.js",
+  "types": "./dist/engine.d.ts"
+}

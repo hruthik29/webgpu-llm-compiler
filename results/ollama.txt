@@ -1,0 +1,10 @@
+stories15M: prompt of 5 and 5 tokens; parted at word piece 31, where we gave ours 42.0% and theirs 34.6%; Ollama ran at 1077 tokens a second
+stories15M: prompt of 10 and 10 tokens; parted at word piece 38, where we gave ours 38.1% and theirs 37.9%; Ollama ran at 1215 tokens a second
+stories15M: prompt of 7 and 7 tokens; parted at word piece 59, where we gave ours 30.7% and theirs 30.3%; Ollama ran at 1215 tokens a second
+stories15M: prompt of 8 and 8 tokens; same text; Ollama ran at 1111 tokens a second
+stories15M: prompt of 10 and 10 tokens; parted at word piece 32, where we gave ours 25.4% and theirs 24.9%; Ollama ran at 1222 tokens a second
+smollm2: prompt of 26 and 26 tokens; same text; Ollama ran at 378 tokens a second
+smollm2: prompt of 27 and 27 tokens; parted at word piece 51, where we gave ours 29.2% and theirs 26.8%; Ollama ran at 376 tokens a second
+smollm2: prompt of 28 and 28 tokens; same text; Ollama ran at 373 tokens a second
+smollm2: prompt of 24 and 24 tokens; parted at word piece 5, where we gave ours 35.9% and theirs 29.3%; Ollama ran at 363 tokens a second
+smollm2: prompt of 27 and 27 tokens; parted at word piece 24, where we gave ours 16.3% and theirs 15.0%; Ollama ran at 366 tokens a second

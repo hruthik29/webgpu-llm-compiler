@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kernelsmith: a compiler that learns your graphics card</title>
+<meta name="description" content="Watch a compiler turn a language model into GPU code, time hundreds of versions on your own graphics card, and keep the fastest.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' rx='2' fill='%23257de0'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23f47230'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="name">kernelsmith</p>
+    <h1>A compiler that learns your graphics card</h1>
+    <p class="lead">The fastest way to run an AI model depends on the chip. kernelsmith writes the GPU code itself, times hundreds of versions on your own machine, and keeps the winner.</p>
+  </header>
+  <section aria-labelledby="try">
+    <h2 id="try">Compile one now</h2>
+    <p>This runs a real language model in this tab. Nothing you type leaves your computer.</p>
+    <div class="tasks" role="group" aria-label="Choose a model" id="models"></div>
+    <div class="row"><button class="go" id="start" type="button">Compile it on my GPU</button><span class="note" id="size"></span></div>
+    <div class="panel">
+      <p class="status" id="status" aria-live="polite"></p>
+      <p id="detail"></p>
+      <progress id="progress" max="1" value="0" hidden></progress>
+      <div class="bars" id="bars"></div>
+      <p class="headline" id="headline"></p>
+      <div id="chart"></div>
+    </div>
+    <div class="panel" id="writer" hidden>
+      <label for="prompt" id="promptLabel"></label>
+      <textarea id="prompt"></textarea>
+      <div class="row"><button class="go" id="fast" type="button">Write with the winner</button><button class="go" id="slow" type="button">Write without the compiler</button><span class="note" id="rate" aria-live="polite"></span></div>
+      <p class="text" id="text"></p>
+    </div>
+    <div class="panel" id="code" hidden>
+      <div class="row" style="margin-top:0"><label>GPU code for <select id="pick"></select></label></div>
+      <div class="two"><div><h3>Simple</h3><pre id="before" tabindex="0"></pre></div><div><h3>Winner</h3><pre id="after" tabindex="0"></pre></div></div>
+    </div>
+  </section>
+  <section aria-labelledby="chips">
+    <h2 id="chips">Each chip wants different code</h2>
+    <p>One laptop, two graphics chips, the same model. I ran each chip's winner on the other one.</p>
+    <div class="scroll"><table id="swap"></table></div>
+  </section>
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol>
+      <li><strong>Describe.</strong> The whole model is built from a handful of basic operations: look up, calculate, sum, rearrange, store.</li>
+      <li><strong>Fuse.</strong> Every operation could be its own program on the GPU. Joining them saves memory traffic, until it repeats work. Which to join is the first thing it searches.</li>
+      <li><strong>Write.</strong> It generates the code, reading four numbers at once wherever it can prove they are side by side.</li>
+      <li><strong>Race.</strong> It times each version on the real chip. All layers are alike, so one race settles them all.</li>
+    </ol>
+  </section>
+  <section aria-labelledby="proof">
+    <h2 id="proof">Is the fast version still right?</h2>
+    <p>Yes. I compared 1.75 million scores with Hugging Face Transformers at full precision, on both models. The largest difference was 0.00005, and the favourite next token always matched.</p>
+  </section>
+  <section aria-labelledby="limits">
+    <h2 id="limits">What it can't do</h2>
+    <ul id="limitList">
+      <li><strong>Llama-style models only,</strong> in three common GGUF formats.</li>
+      <li><strong>Hand-tuned native code is still faster.</strong> On the same NVIDIA chip, Ollama writes about 1.4 times as fast with the small model and 2.9 times with the larger one. It uses NVIDIA's own tools, which a web page can't.</li>
+      <li><strong>One token at a time.</strong> It reads your prompt as slowly as it writes, and serves one person.</li>
+      <li><strong>Small models.</strong> These two are here for speed, not wisdom. Expect charming nonsense.</li>
+      <li><strong>The search can settle too early.</strong> It changes one thing at a time, so a better mix may exist.</li>
+    </ul>
+    <p class="links"><a href="https://github.com/hruthik29/kernelsmith">Code and method on GitHub</a></p>
+    <p class="note">Models: <a href="https://huggingface.co/karpathy/tinyllamas">TinyStories 15M</a> (MIT) and <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct">SmolLM2 135M</a> (Apache 2.0), downloaded from Hugging Face.</p>
+  </section>
+</main>
+<script src="app.js" type="module"></script>
+</body>
+</html>
