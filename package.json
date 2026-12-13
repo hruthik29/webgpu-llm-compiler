@@ -1,10 +1,10 @@
 {
-  "name": "kernelsmith",
+  "name": "webgpu-llm-compiler",
   "version": "0.1.0",
   "description": "Compiles a language model to GPU code and searches for the fastest version",
   "type": "module",
   "author": "Hruthik Narayan Sarva",
-  "repository": "github:hruthik29/kernelsmith",
+  "repository": "github:hruthik29/webgpu-llm-compiler",
   "engines": {
     "node": ">=22"
   },

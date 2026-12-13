@@ -1,19 +1,38 @@
-# kernelsmith
+# webgpu-llm-compiler
 
-[![ci](https://github.com/hruthik29/kernelsmith/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/kernelsmith/actions/workflows/ci.yml)
+[![ci](https://github.com/hruthik29/webgpu-llm-compiler/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/webgpu-llm-compiler/actions/workflows/ci.yml)
 
 A compiler that turns a language model into GPU code, then searches for the fastest version on
 *your* graphics card.
 
-The fastest way to run a model depends on the chip. Rather than guess, kernelsmith writes hundreds
+The fastest way to run a model depends on the chip. Rather than guess, this compiler writes hundreds
 of versions of its own GPU code, times them on the real hardware and keeps the winner. It has no
 runtime dependencies: the file reader, tokenizer, compiler and search are all here, in TypeScript
 and WebGPU.
 
-**[Compile a model in your browser](https://hruthik29.github.io/kernelsmith/)** (Chrome or Edge on a
+**[Compile a model in your browser](https://hruthik29.github.io/webgpu-llm-compiler/)** (Chrome or Edge on a
 computer; about half a minute)
 
 ![The search finding a version several times faster](docs/screenshot.png)
+
+That run is on the laptop's built-in AMD chip. Speeds vary a little from run to run.
+
+## At a glance
+
+| | |
+|---|---|
+| **Problem** | The same model needs different GPU code on different chips, and tuning that by hand takes experts |
+| **Approach** | Write the GPU code from a graph of the model, time hundreds of versions, keep the fastest |
+| **Built with** | TypeScript and WebGPU (WGSL), with no runtime dependencies |
+| **Tested on** | Two models on two GPUs, checked against Hugging Face Transformers |
+
+The page then writes with the version it found, next to the plain one, so you can feel the difference:
+
+<img src="docs/writing.png" width="680" alt="The compiled model writing a story at 599 tokens a second">
+
+You can read the code it wrote for any step. Here the winner reads weights four at a time and uses a smaller workgroup:
+
+<img src="docs/code.png" width="680" alt="GPU code before and after the search, side by side">
 
 ## Results
 
@@ -31,6 +50,8 @@ at once. With those but only the rule of thumb for fusing, the search starts at 
 the first row. It ends at 1.2 ms. So searching adds roughly 1.2 to 1.5 times on top of good code.
 
 **Chips really do differ.** Running each chip's winner on the other chip loses 12% to 50%.
+
+<img src="docs/chips.png" width="680" alt="Speed of each chip's winner on both chips">
 
 **Against hand-tuned native code.** On the same NVIDIA chip and files, Ollama (llama.cpp with CUDA)
 writes about 1.4 times as fast with the small model and 2.9 times with the larger one.
@@ -70,7 +91,7 @@ GGUF file → graph → fuse → write WGSL → time on the GPU ─┐
 ## Use it
 
 ```ts
-import { Engine, GREEDY } from "kernelsmith";
+import { Engine, GREEDY } from "webgpu-llm-compiler";
 
 const engine = new Engine(device, ggufFile); // a GPUDevice and an ArrayBuffer
 const { kernels } = await engine.search();
@@ -86,6 +107,22 @@ for await (const tokens of engine.write(program, engine.words.encode("Hello"), G
 - The search changes one thing at a time, so it can settle on a version that isn't the best.
 - It times kernels with 64 tokens of context. Much longer texts may favour other choices.
 - Two GPUs in one laptop is a small sample. Other chips may gain more or less.
+
+## Where things are
+
+| Path | What it does |
+|---|---|
+| [`src/gguf.ts`](src/gguf.ts) | Reads model files, including packed weights |
+| [`src/llama.ts`](src/llama.ts) | Builds the graph of a Llama model |
+| [`src/graph.ts`](src/graph.ts) | The five building blocks |
+| [`src/plan.ts`](src/plan.ts) | What to fuse, and which results share memory |
+| [`src/kernel.ts`](src/kernel.ts) | Writes the WGSL |
+| [`src/ix.ts`](src/ix.ts) | Index arithmetic and its proofs |
+| [`src/search.ts`](src/search.ts) | Times versions and picks the winner |
+| [`src/runner.ts`](src/runner.ts) | Runs the model on the GPU |
+| [`src/interpret.ts`](src/interpret.ts) | The slow reference every kernel is checked against |
+| [`bench/`](bench/) | Speed and accuracy measurements |
+| [`site/`](site/) | The browser demo |
 
 ## Development
 

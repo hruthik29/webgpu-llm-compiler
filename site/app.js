@@ -85,7 +85,7 @@ function showRecorded() {
 }
 
 async function download({ url, mb }) {
-  const cache = await caches.open("kernelsmith").catch(() => null);
+  const cache = await caches.open("webgpu-llm-compiler").catch(() => null);
   const hit = await cache?.match(url).catch(() => null);
   if (hit) return hit.arrayBuffer();
   const response = await fetch(url);
@@ -166,7 +166,7 @@ async function start() {
     session = { engine, model, kernels, programs };
     const { vendor, architecture } = device.adapterInfo ?? {};
     say(`Done on your ${[vendor, architecture].filter(Boolean).join(" ") || "GPU"}`, `${found.tried} versions timed in ${seconds.toFixed(0)} seconds. ${kernels.plain.length} kernels became ${found.kernels.length}.`);
-    window.kernelsmith = { ms, recipe: recipe(found), trace };
+    window.compiled = { ms, recipe: recipe(found), trace };
     showCode();
     $("promptLabel").textContent = model.label;
     $("prompt").value = model.prompt;
