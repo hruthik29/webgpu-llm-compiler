@@ -4,7 +4,7 @@
   "description": "Compiles a language model to GPU code and searches for the fastest version",
   "type": "module",
   "author": "Hruthik Narayan Sarva",
-  "repository": "github:hruthik29/webgpu-llm-compiler",
+  "repository": "github:hruthik29/WebGPUCompiler",
   "engines": {
     "node": ">=22"
   },

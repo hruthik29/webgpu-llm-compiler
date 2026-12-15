@@ -1,6 +1,6 @@
-# webgpu-llm-compiler
+# WebGPU LLM Compiler
 
-[![ci](https://github.com/hruthik29/webgpu-llm-compiler/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/webgpu-llm-compiler/actions/workflows/ci.yml)
+[![ci](https://github.com/hruthik29/WebGPUCompiler/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/WebGPUCompiler/actions/workflows/ci.yml)
 
 A compiler that turns a language model into GPU code, then searches for the fastest version on
 *your* graphics card.
@@ -10,7 +10,7 @@ of versions of its own GPU code, times them on the real hardware and keeps the w
 runtime dependencies: the file reader, tokenizer, compiler and search are all here, in TypeScript
 and WebGPU.
 
-**[Compile a model in your browser](https://hruthik29.github.io/webgpu-llm-compiler/)** (Chrome or Edge on a
+**[Compile a model in your browser](https://hruthik29.github.io/WebGPUCompiler/)** (Chrome or Edge on a
 computer; about half a minute)
 
 ![The search finding a version several times faster](docs/screenshot.png)
